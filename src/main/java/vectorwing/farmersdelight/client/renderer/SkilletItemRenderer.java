@@ -24,7 +24,7 @@ public class SkilletItemRenderer implements BuiltinItemRendererRegistry.DynamicI
         BlockState state = item.getBlock().defaultBlockState();
 
         CompoundTag tag = stack.getTagElement("Cooking");
-        ItemStack ingredientStack = ItemStack.of(tag);
+        ItemStack ingredientStack = tag == null ? ItemStack.EMPTY : ItemStack.of(tag);
 
         float animation = 0;
 
