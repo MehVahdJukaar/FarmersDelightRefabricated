@@ -1,8 +1,11 @@
 package vectorwing.farmersdelight.integration.rrv.cooking_pot;
 
 import cc.cassian.rrv.api.ActionType;
+import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
+import cc.cassian.rrv.api.recipe.SlotBuilder;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewScreen;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
@@ -55,33 +58,43 @@ public class CookingPotClientRecipe implements ReliableClientRecipe {
 	}
 
 	@Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
+	public void addSlots(SlotPlacementDefinition builder) {
+		//Input slots
+		for (int y = 0; y < 2; y++) {
+			for (int x = 0; x < 3; x++) {
+				SlotBuilder slot = builder.addItemSlot(9 + x * 18, 7 + y * 18);
+				int inputIndex = x + y * 3;
+				if (inputIndex < ingredients.size()) {
+					slot.bindSlot(ingredients.get(inputIndex));
+				}
+			}
+		}
 
-        for (int i = 0; i < ingredients.size() && i < 6; i++) {
-            slotFillContext.bindSlot(i, ingredients.get(i));
-        }
+		//Result Slot
+		builder.addItemSlot(this.result, 103, 45);
+		// Container Slot
+		builder.addItemSlot(this.container, 71, 45);
+	}
 
-        slotFillContext.bindSlot(6, this.result);
-        slotFillContext.bindSlot(7, this.container);
-    }
-
-    @Override
-    public void renderRecipe(RecipeViewScreen screen, RecipePosition recipePosition, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        guiGraphics.item(this.result.getByIndex(0), 103, 17);
-        if ((mouseX > 65 && mouseX < 90) && mouseY < 37 && mouseY > 5) {
-            List<Component> tooltip = new ArrayList<>();
-            if (cookTime > 0) {
-                tooltip.add(Component.translatable("gui.jei.category.smelting.time.seconds", this.cookTime/20));
-            }
-            if (experience > 0) {
-                tooltip.add(Component.translatable("gui.jei.category.smelting.experience", this.experience));
-            }
-            guiGraphics.setTooltipForNextFrame(Minecraft.getInstance().font, tooltip, Optional.empty(), mouseX+recipePosition.left(), mouseY+recipePosition.top());
-        }
-        if (ClientRenderUtils.isCursorInsideBounds(103, 17, 18, 18, mouseX, mouseY)) {
-            guiGraphics.setTooltipForNextFrame(Minecraft.getInstance().font, this.result.getByIndex(0), mouseX+recipePosition.left(), mouseY+recipePosition.top());
-        }
-    }
+	@Override
+	public void renderRecipe(RecipeScreenContext context) {
+		var mouseX = context.mouseX();
+		var mouseY = context.mouseY();
+		context.guiGraphics().item(this.result.getByIndex(0), 103, 17);
+		if ((mouseX > 65 && mouseX < 90) && mouseY < 37 && mouseY > 5) {
+			List<Component> tooltip = new ArrayList<>();
+			if (cookTime > 0) {
+				tooltip.add(Component.translatable("gui.jei.category.smelting.time.seconds", this.cookTime/20));
+			}
+			if (experience > 0) {
+				tooltip.add(Component.translatable("gui.jei.category.smelting.experience", this.experience));
+			}
+			context.guiGraphics().setTooltipForNextFrame(Minecraft.getInstance().font, tooltip, Optional.empty(), context.absoluteMouseX(), context.absoluteMouseY());
+		}
+		if (ClientRenderUtils.isCursorInsideBounds(103, 17, 18, 18, mouseX, mouseY)) {
+			context.guiGraphics().setTooltipForNextFrame(Minecraft.getInstance().font, this.result.getByIndex(0), context.absoluteMouseX(), context.absoluteMouseY());
+		}
+	}
 
     @Override
     public List<SlotContent> getIngredients() {

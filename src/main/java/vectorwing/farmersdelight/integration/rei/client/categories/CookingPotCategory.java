@@ -14,7 +14,7 @@ import me.shedaniel.rei.api.common.entry.EntryIngredient;
 import me.shedaniel.rei.api.common.util.EntryStacks;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import vectorwing.farmersdelight.FarmersDelight;
@@ -108,7 +108,7 @@ public class CookingPotCategory implements DisplayCategory<CookingPotDisplay> {
         widgets.add(Widgets.createDrawableWidget((graphics, mouseX, mouseY, delta) -> {
             int ticksPassed = (Minecraft.getInstance().player.tickCount - startTime) % 200;
             int arrowAnimationWidth = Math.floorDiv(ticksPassed * (24 + 1), 200);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, startPoint.x + 60, startPoint.y + 9, 176.0F, 15.0F, arrowAnimationWidth, 17, 256, 256, 0);
+            graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, startPoint.x + 60, startPoint.y + 9, 176.0F, 15.0F, arrowAnimationWidth, 17, 256, 256, 0);
         }));
         // Heat Indicator
         widgets.add(Widgets.createTexturedWidget(BACKGROUND, startPoint.x + 18, startPoint.y + 39,176, 0, 17, 15));

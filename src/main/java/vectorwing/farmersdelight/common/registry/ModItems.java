@@ -4,7 +4,9 @@ import com.google.common.collect.Sets;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.data.DispenseBehaviors;
 import net.minecraft.network.chat.Component;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.ResourceKey;
@@ -87,13 +89,12 @@ public class ModItems
 	}
 
 	public static Item.Properties knifeItem(ToolMaterial material) {
-		HolderGetter<Block> holderGetter = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
 		return new Item.Properties()
 				.durability(material.durability())
 				.repairable(material.repairItems())
 				.enchantable(material.enchantmentValue())
 				.attributes(KnifeItem.createAttributes(material, 0.5F, -2.0F))
-				.component(DataComponents.TOOL, new Tool(
+				.delayedComponent(DataComponents.TOOL, (holderGetter)-> new Tool(
 						List.of(
 							Tool.Rule.deniesDrops(holderGetter.getOrThrow(material.incorrectBlocksForDrops())),
 							Tool.Rule.minesAndDrops(holderGetter.getOrThrow(ModTags.Blocks.MINEABLE_WITH_KNIFE), material.speed()),
@@ -375,7 +376,7 @@ public class ModItems
 				}
 			}, ModBlocks.BUDDING_TOMATO_CROP.get(), basicItem());
 	public static final Supplier<Item> ROTTEN_TOMATO = registerWithTab(ModItemIds.ROTTEN_TOMATO,
-			RottenTomatoItem::new, basicItem().stacksTo(16));
+			RottenTomatoItem::new, basicItem().stacksTo(16).dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE));
 
 	// Foodstuffs
 	public static final Supplier<Item> FRIED_EGG = registerWithTab(ModItemIds.FRIED_EGG,

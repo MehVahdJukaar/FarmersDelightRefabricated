@@ -99,14 +99,14 @@ public class WildRiceBlock extends DoublePlantBlock implements SimpleWaterlogged
 	}
 
 	@Override
-	public boolean canPlaceLiquid(@Nullable LivingEntity player, BlockGetter level, BlockPos pos, BlockState state, Fluid fluidIn) {
+	public boolean canPlaceLiquid(@Nullable LivingEntity user, BlockGetter level, BlockPos pos, BlockState state, FluidState fluidState) {
 		return state.getValue(HALF) == DoubleBlockHalf.LOWER;
 	}
 
 	@Override
 	public FluidState getFluidState(BlockState state) {
 		return state.getValue(HALF) == DoubleBlockHalf.LOWER
-				? Fluids.WATER.getSource(false)
+				? Fluids.WATER.getSource()
 				: Fluids.EMPTY.defaultFluidState();
 	}
 

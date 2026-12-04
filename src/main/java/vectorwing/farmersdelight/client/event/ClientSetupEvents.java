@@ -1,11 +1,14 @@
 package vectorwing.farmersdelight.client.event;
 
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import vectorwing.farmersdelight.client.gui.CookingPotScreen;
 import vectorwing.farmersdelight.client.gui.CookingPotTooltip;
@@ -38,14 +41,14 @@ public class ClientSetupEvents
 	}
 
 	public static void onRegisterRenderers() {
-		EntityRenderers.register(ModEntityTypes.ROTTEN_TOMATO.get(), ThrownItemRenderer::new);
-		BlockEntityRenderers.register(ModBlockEntityTypes.STOVE.get(), DefaultStoveRenderer::new);
-		BlockEntityRenderers.register(ModBlockEntityTypes.CUTTING_BOARD.get(), CuttingBoardRenderer::new);
-		BlockEntityRenderers.register(ModBlockEntityTypes.SKILLET.get(), SkilletRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntityTypes.ROTTEN_TOMATO.get(), ThrownItemRenderer::new);
+		BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?,?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntityTypes.STOVE.get(), DefaultStoveRenderer::new);
+		BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?,?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntityTypes.CUTTING_BOARD.get(), CuttingBoardRenderer::new);
+		BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?,?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntityTypes.SKILLET.get(), SkilletRenderer::new);
 	}
 
 	public static void registerMenuScreens() {
-		MenuScreens.register(ModMenuTypes.COOKING_POT.get(), CookingPotScreen::new);
+		MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?,?>>) BuiltInClientRegistries.MENU_SCREEN, ModMenuTypes.COOKING_POT.get(), CookingPotScreen::new);
 	}
 
 	public static void registerParticles() {

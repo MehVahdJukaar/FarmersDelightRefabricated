@@ -69,8 +69,10 @@ public class FabricConfigListScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+		var mouseX = graphics.mouseX();
+		var mouseY = graphics.mouseY();
         graphics.centeredText(this.font, this.title, this.width / 2, 15, -1);
 
         if (modURL != null && isMouseWithin((this.width / 2) - 90, 2 + 6, 180, 16 + 2, mouseX, mouseY)) {
@@ -168,7 +170,7 @@ public class FabricConfigListScreen extends Screen {
             int m = this.getMaxScroll();
             if (m > 0) {
                 int n = (int) ((float) ((this.y1 - this.y0) * (this.y1 - this.y0)) / (float) this.getMaxPosition());
-                n = Mth.clamp(n, 32, this.y1 - this.y0 - 8);
+                n = Math.clamp(n, 32, this.y1 - this.y0 - 8);
                 int o = (int) this.getScrollAmount() * (this.y1 - this.y0 - n) / m + this.y0;
                 if (o < this.y0) {
                     o = this.y0;
@@ -199,10 +201,10 @@ public class FabricConfigListScreen extends Screen {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float partialTick) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             this.children.forEach((button) -> {
                 button.setY(getContentY());
-                button.extractRenderState(graphics, mouseX, mouseY, partialTick);
+                button.extractRenderState(graphics);
             });
         }
 

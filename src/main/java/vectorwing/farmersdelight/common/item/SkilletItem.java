@@ -231,7 +231,7 @@ public class SkilletItem extends BlockItem {
     @Override
     public int getBarWidth(ItemStack stack) {
         if (stack.has(ModDataComponents.COOKING_TIME_LENGTH.get())) {
-            return Mth.clamp(Math.round(13.0F - (getUseDuration(stack, getClientPlayerHack()) + getClientPlayerHack().getUseItemRemainingTicks()) * 13.0F / getUseDuration(stack, getClientPlayerHack())), 0, 13);
+            return Math.clamp(Math.round(13.0F - (getUseDuration(stack, getClientPlayerHack()) + getClientPlayerHack().getUseItemRemainingTicks()) * 13.0F / getUseDuration(stack, getClientPlayerHack())), 0, 13);
         } else {
             return super.getBarWidth(stack);
         }

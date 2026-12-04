@@ -300,22 +300,22 @@ public class CuttingRecipes
 		Ingredient hoes = matchesTool(holderGetter, ItemAbility.HOE_DIG, ItemTags.HOES);
 		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(Items.CHEST_MINECART), hoes, Items.MINECART)
 			.addResult(Items.CHEST)
-			.addSound(SoundEvents.METAL_BREAK)
+			.addSound(SoundEvents.METAL.breakSound().get())
 			.salvaging()
 			.saveToFD(output);
 		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(Items.FURNACE_MINECART), hoes, Items.MINECART)
 			.addResult(Items.FURNACE)
-			.addSound(SoundEvents.METAL_BREAK)
+			.addSound(SoundEvents.METAL.breakSound().get())
 			.salvaging()
 			.saveToFD(output);
 		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(Items.HOPPER_MINECART), hoes, Items.MINECART)
 			.addResult(Items.HOPPER)
-			.addSound(SoundEvents.METAL_BREAK)
+			.addSound(SoundEvents.METAL.breakSound().get())
 			.salvaging()
 			.saveToFD(output);
 		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(Items.TNT_MINECART), hoes, Items.MINECART)
 			.addResult(Items.TNT)
-			.addSound(SoundEvents.METAL_BREAK)
+			.addSound(SoundEvents.METAL.breakSound().get())
 			.salvaging()
 			.saveToFD(output);
 		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(Items.OAK_CHEST_BOAT), hoes, Items.OAK_BOAT)

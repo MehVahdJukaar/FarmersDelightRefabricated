@@ -1,6 +1,7 @@
 package vectorwing.farmersdelight.common.block.entity;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -102,7 +103,7 @@ public abstract class AbstractStoveBlockEntity extends BlockEntity implements Cl
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		CompoundTag tag;
 		try (ProblemReporter.ScopedCollector scopedCollector = new ProblemReporter.ScopedCollector(this.problemPath(), FarmersDelight.LOGGER)) {
 			TagValueOutput tagValueOutput = TagValueOutput.createWithContext(scopedCollector, registries);
@@ -163,7 +164,7 @@ public abstract class AbstractStoveBlockEntity extends BlockEntity implements Cl
 			int thisItemCookingProgress = this.cookingTimesTotal[i];
 			if (thisItemCookingProgress <= 0) continue;
 			didChange = true;
-			this.cookingTimesTotal[i] = Mth.clamp(thisItemCookingProgress - 2, 0, this.cookingTimes[i]);
+			this.cookingTimesTotal[i] = Math.clamp(thisItemCookingProgress - 2, 0, this.cookingTimes[i]);
 		}
 		if (didChange) this.setChanged();
 	}

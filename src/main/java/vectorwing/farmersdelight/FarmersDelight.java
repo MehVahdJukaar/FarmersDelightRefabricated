@@ -8,7 +8,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.gamerules.GameRules;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import vectorwing.farmersdelight.common.CommonSetup;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.block.CuttingBoardBlock;
 import vectorwing.farmersdelight.common.block.RichSoilBlock;
@@ -61,7 +60,6 @@ public class FarmersDelight implements ModInitializer
 		VillageStructures.init();
 		CommonModBusEvents.init();
 
-		CommonSetup.init();
 		RegistryAliases.addRegistryAliases();
 
 		// new stuff

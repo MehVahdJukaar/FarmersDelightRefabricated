@@ -28,8 +28,8 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -115,7 +115,7 @@ public class CuttingBoardBlockEntity extends SyncedBlockEntity
 				player.awardStat(Stats.ITEM_USED.get(toolStack.getItem()));
 			}
 			spawnCuttingParticles(serverLevel, getBlockPos(), getStoredItem());
-			playProcessingSound(recipe.value().getSoundEvent().orElse(null), toolStack, getStoredItem());
+			playProcessingSound(serverLevel, recipe.value().getSoundEvent().orElse(null), toolStack, getStoredItem());
 			inventory.extractItem(0, 1, false);
 			if (player instanceof ServerPlayer) {
 				ModAdvancements.USE_CUTTING_BOARD.get().trigger((ServerPlayer) player);
@@ -149,7 +149,7 @@ public class CuttingBoardBlockEntity extends SyncedBlockEntity
 		level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, stack.getItem()), pos.getX() + 0.5, pos.getY() + 0.2, pos.getZ() + 0.5, 5, 0.1, 0.1, 0.1, 0.05D);
 	}
 
-	public void playProcessingSound(@Nullable SoundEvent sound, ItemStack tool, ItemStack boardItem) {
+	public void playProcessingSound(Level level, @Nullable SoundEvent sound, ItemStack tool, ItemStack boardItem) {
 		if (sound != null) {
 			playSound(sound, 1.0F, 1.0F);
 		} else if (tool.is(ConventionalItemTags.SHEAR_TOOLS)) {
@@ -158,10 +158,10 @@ public class CuttingBoardBlockEntity extends SyncedBlockEntity
 			playSound(ModSounds.BLOCK_CUTTING_BOARD_KNIFE.get(), 0.8F, 1.0F);
 		} else if (boardItem.getItem() instanceof BlockItem blockItem) {
 			Block block = blockItem.getBlock();
-			SoundType soundType = block.defaultBlockState().getSoundType();
-			playSound(soundType.getBreakSound(), 1.0F, 0.8F);
+			var soundType = block.defaultBlockState().getSounds(level);
+			playSound(soundType.breakSound().orElseThrow().value(), 1.0F, 0.8F);
 		} else {
-			playSound(SoundEvents.WOOD_BREAK, 1.0F, 0.8F);
+			playSound(SoundEvents.WOOD.breakSound().orElseThrow().value(), 1.0F, 0.8F);
 		}
 	}
 

@@ -186,11 +186,11 @@ public class RiceBlock extends VegetationBlock implements BonemealableBlock, Liq
 
 	@Override
 	public FluidState getFluidState(BlockState state) {
-		return Fluids.WATER.getSource(false);
+		return Fluids.WATER.getSource();
 	}
 
 	@Override
-	public boolean canPlaceLiquid(@Nullable LivingEntity player, BlockGetter level, BlockPos pos, BlockState state, Fluid fluidIn) {
+	public boolean canPlaceLiquid(@Nullable LivingEntity user, BlockGetter level, BlockPos pos, BlockState state, FluidState fluidState) {
 		return false;
 	}
 

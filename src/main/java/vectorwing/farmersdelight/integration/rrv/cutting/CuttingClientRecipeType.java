@@ -46,21 +46,6 @@ public class CuttingClientRecipeType implements ReliableClientRecipeType {
     }
 
     @Override
-    public int getSlotCount() {
-        return 6;
-    }
-
-    @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-        slotDefinition.addItemSlot(0, 16, 28); // ingredient
-        slotDefinition.addItemSlot(1, 16, 8); // tool
-        slotDefinition.addItemSlot(2, 75, 20); // result #1
-        slotDefinition.addItemSlot(3, 93, 20); // result #2
-        slotDefinition.addItemSlot(4, 75, 38); // result #3
-        slotDefinition.addItemSlot(5, 93, 38); // result #4
-    }
-
-    @Override
     public List<ItemStack> getCraftReferences() {
         return List.of(new ItemStack(ModItems.CUTTING_BOARD.get()));
     }

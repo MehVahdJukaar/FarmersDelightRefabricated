@@ -85,13 +85,13 @@ public class CookingPotMenu extends RecipeBookMenu
 		for (int row = 0; row < 3; ++row) {
 			for (int column = 0; column < 9; ++column) {
 				this.addSlot(new Slot(playerInventory, 9 + (row * 9) + column, startX + (column * borderSlotSize),
-						startPlayerInvY + (row * borderSlotSize)));
+						startPlayerInvY + (row * borderSlotSize), Slot.Section.INVENTORY));
 			}
 		}
 
 		// Hotbar
 		for (int column = 0; column < 9; ++column) {
-			this.addSlot(new Slot(playerInventory, column, startX + (column * borderSlotSize), 142));
+			this.addSlot(new Slot(playerInventory, column, startX + (column * borderSlotSize), 142, Slot.Section.HOTBAR));
 		}
 
 		this.addDataSlots(cookingPotData);

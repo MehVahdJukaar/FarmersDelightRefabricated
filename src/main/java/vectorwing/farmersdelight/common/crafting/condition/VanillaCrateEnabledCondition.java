@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.RegistryOps;
 import org.jspecify.annotations.Nullable;
 import vectorwing.farmersdelight.FarmersDelight;
@@ -28,7 +29,7 @@ public class VanillaCrateEnabledCondition implements ResourceCondition
 	}
 
 	@Override
-	public boolean test(RegistryOps.@Nullable RegistryInfoLookup registryInfoLookup) {
+	public boolean test(HolderGetter.@Nullable Provider registryInfo) {
 		return Configuration.ENABLE_VANILLA_CROP_CRATES.get();
 	}
 }

@@ -2,6 +2,7 @@ package vectorwing.farmersdelight.integration.rrv.decomposition;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewScreen;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
@@ -45,15 +46,14 @@ public class DecompositionClientRecipe implements ReliableClientRecipe {
         return DecompositionClientRecipeType.INSTANCE; //Here you need your type's instance you created before
     }
 
-    @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
-        //Tell RRV which SlotContent belongs to which of your previously defined slots
-        slotFillContext.bindSlot(0, this.input);
-        slotFillContext.bindSlot(1, this.output);
-        slotFillContext.bindSlot(2, activators);
-    }
+	@Override
+	public void addSlots(SlotPlacementDefinition builder) {
+		builder.addItemSlot(this.input, 9, 26);
+		builder.addItemSlot(this.output, 93, 26);
+		builder.addItemSlot(activators, 64, 52);
+	}
 
-    @Override
+	@Override
     public void renderRecipe(RecipeViewScreen screen, RecipePosition recipePosition, GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
         int iconY = 38;
         int iconX = 38;

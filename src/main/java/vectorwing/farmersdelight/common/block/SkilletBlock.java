@@ -79,7 +79,7 @@ public class SkilletBlock extends BaseEntityBlock implements SimpleWaterloggedBl
 							if (!player.isCreative()) {
 								player.setItemSlot(heldSlot, remainderStack);
 							}
-							level.playSound(null, pos, SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 0.7F, 1.0F);
+							level.playSound(null, pos, SoundEvents.LANTERN.placeSound().get(), SoundSource.BLOCKS, 0.7F, 1.0F);
 							return InteractionResult.SUCCESS;
 						}
 					}
@@ -164,7 +164,7 @@ public class SkilletBlock extends BaseEntityBlock implements SimpleWaterloggedBl
 
 	@Override
 	public FluidState getFluidState(BlockState state) {
-		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
 	}
 
 	@Nullable
@@ -202,6 +202,6 @@ public class SkilletBlock extends BaseEntityBlock implements SimpleWaterloggedBl
 
 		int result = (int) (cookingSeconds * cookingTimeReduction) * 20;
 
-		return Mth.clamp(result, MINIMUM_COOKING_TIME, originalCookingTime);
+		return Math.clamp(result, MINIMUM_COOKING_TIME, originalCookingTime);
 	}
 }

@@ -35,7 +35,7 @@ public class BiomeTagFilter implements PlacementFilter {
 
 	@Override
 	public boolean shouldPlace(PlacementContext context, RandomSource random, BlockPos pos) {
-		Holder<Biome> biome = context.getLevel().getBiome(pos);
+		Holder<Biome> biome = context.level().getBiome(pos);
 		return biome.is(biomeTag);
 	}
 

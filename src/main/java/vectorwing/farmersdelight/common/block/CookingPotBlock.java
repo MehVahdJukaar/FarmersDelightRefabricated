@@ -61,7 +61,7 @@ public class CookingPotBlock extends BaseEntityBlock implements SimpleWaterlogge
         if (heldStack.isEmpty() && player.isShiftKeyDown()) {
             level.setBlockAndUpdate(pos, state.setValue(SUPPORT, state.getValue(SUPPORT).equals(CookingPotSupport.HANDLE)
                     ? getTrayState(level, pos) : CookingPotSupport.HANDLE));
-            level.playSound(null, pos, SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 0.7F, 1.0F);
+            level.playSound(null, pos, SoundEvents.LANTERN.placeSound().get(), SoundSource.BLOCKS, 0.7F, 1.0F);
         } else if (!level.isClientSide()) {
             BlockEntity tileEntity = level.getBlockEntity(pos);
             if (tileEntity instanceof CookingPotBlockEntity cookingPotEntity) {
@@ -193,7 +193,7 @@ public class CookingPotBlock extends BaseEntityBlock implements SimpleWaterlogge
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Nullable

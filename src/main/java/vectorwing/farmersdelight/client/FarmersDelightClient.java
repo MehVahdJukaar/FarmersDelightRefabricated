@@ -5,8 +5,10 @@ import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback;
 import net.fabricmc.fabric.api.event.client.player.ClientPreAttackCallback;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.item.ItemModels;
 import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+import net.minecraft.core.Registry;
 import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.client.event.ClientSetupEvents;
 import vectorwing.farmersdelight.client.event.TooltipEvents;
@@ -28,7 +30,7 @@ public class FarmersDelightClient implements ClientModInitializer {
         ClientSetupEvents.registerParticles();
 		ClientSetupEvents.registerMenuScreens();
 
-        ItemModels.ID_MAPPER.put(SkilletFlipItemRenderer.ID, SkilletFlipItemRenderer.Unbaked.CODEC);
+		Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, SkilletFlipItemRenderer.ID, SkilletFlipItemRenderer.Unbaked.CODEC);
         ModNetworking.initClient();
 
         // Obscure Fabric event to the rescue!
@@ -41,6 +43,6 @@ public class FarmersDelightClient implements ClientModInitializer {
 
         // rendering stuff
 
-        ConditionalItemModelProperties.ID_MAPPER.put(FarmersDelight.id("skillet/is_cooking"), SkilletCookingConditionalItemModelProperty.MAP_CODEC);
+        Registry.register(BuiltInClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, FarmersDelight.id("skillet/is_cooking"), SkilletCookingConditionalItemModelProperty.MAP_CODEC);
     }
 }

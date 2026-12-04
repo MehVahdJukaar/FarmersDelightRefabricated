@@ -104,7 +104,7 @@ public class KnifeItem extends Item
                 ItemUtils.spawnItemEntity(level, new ItemStack(ModItems.CAKE_SLICE.get()),
                         pos.getX(), pos.getY() + 0.2, pos.getZ() + 0.5,
                         -0.05, 0, 0);
-                level.playSound(null, pos, SoundEvents.WOOL_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F);
+                level.playSound(null, pos, SoundEvents.WOOL.breakSound().get(), SoundSource.PLAYERS, 0.8F, 0.8F);
 
                 return InteractionResult.SUCCESS;
             }
@@ -119,7 +119,7 @@ public class KnifeItem extends Item
                 ItemUtils.spawnItemEntity(level, new ItemStack(ModItems.CAKE_SLICE.get()),
                         pos.getX() + (bites * 0.1), pos.getY() + 0.2, pos.getZ() + 0.5,
                         -0.05, 0, 0);
-                level.playSound(null, pos, SoundEvents.WOOL_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F);
+                level.playSound(null, pos, SoundEvents.WOOL.breakSound().get(), SoundSource.PLAYERS, 0.8F, 0.8F);
 
                 return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
             }

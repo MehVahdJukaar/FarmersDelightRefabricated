@@ -113,7 +113,7 @@ public class FeastBlock extends Block
 		int servings = state.getValue(getServingsProperty());
 
 		if (servings == 0) {
-			level.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F);
+			level.playSound(null, pos, SoundEvents.WOOD.breakSound().get(), SoundSource.PLAYERS, 0.8F, 0.8F);
 			level.destroyBlock(pos, true);
 			return InteractionResult.SUCCESS;
 		}

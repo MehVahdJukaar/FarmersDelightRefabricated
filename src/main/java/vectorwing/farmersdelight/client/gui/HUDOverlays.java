@@ -3,7 +3,7 @@ package vectorwing.farmersdelight.client.gui;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
@@ -74,7 +74,7 @@ public class HUDOverlays
 
 			boolean isPlayerHealingWithSaturation =
 					FarmersDelightClient.naturalRegenerationEnabled
-							&& player.isHurt()
+							&& player.canHealNaturally()
 							&& stats.getFoodLevel() >= 18;
 
 			if (player.getEffect(ModEffects.NOURISHMENT) != null) {
@@ -103,7 +103,7 @@ public class HUDOverlays
 			FoodData stats = player.getFoodData();
 
 			boolean isPlayerEligibleForComfort = stats.getSaturationLevel() == 0.0F
-					&& player.isHurt()
+					&& player.canHealNaturally()
 					&& !player.hasEffect(MobEffects.REGENERATION);
 
 			if (player.getEffect(ModEffects.COMFORT) != null && isPlayerEligibleForComfort) {
@@ -136,16 +136,16 @@ public class HUDOverlays
 			}
 
 			// Background texture
-			graphics.blit(RenderPipelines.GUI_TEXTURED, MOD_ICONS_TEXTURE, x, y, 0, 0, 9, 9, 256, 256);
+			graphics.blit(GuiPipeline.TEXTURED, MOD_ICONS_TEXTURE, x, y, 0, 0, 9, 9, 256, 256);
 
 			float effectiveHungerOfBar = (foodData.getFoodLevel()) / 2.0F - j;
 			int naturalHealingOffset = naturalHealing ? 18 : 0;
 
 			// Gilded hunger icons
 			if (effectiveHungerOfBar >= 1)
-				graphics.blit(RenderPipelines.GUI_TEXTURED, MOD_ICONS_TEXTURE, x, y, 18 + naturalHealingOffset, 0, 9, 9, 256, 256);
+				graphics.blit(GuiPipeline.TEXTURED, MOD_ICONS_TEXTURE, x, y, 18 + naturalHealingOffset, 0, 9, 9, 256, 256);
 			else if (effectiveHungerOfBar >= .5)
-				graphics.blit(RenderPipelines.GUI_TEXTURED, MOD_ICONS_TEXTURE, x, y, 9 + naturalHealingOffset, 0, 9, 9, 256, 256);
+				graphics.blit(GuiPipeline.TEXTURED, MOD_ICONS_TEXTURE, x, y, 9 + naturalHealingOffset, 0, 9, 9, 256, 256);
 		}
 	}
 
@@ -182,10 +182,10 @@ public class HUDOverlays
 			if (i == regen) y -= 2;
 
 			if (column == comfortSheen / 2) {
-				graphics.blit(RenderPipelines.GUI_TEXTURED, MOD_ICONS_TEXTURE, x, y, 0, 9, textureWidth[comfortHeartFrame], 9, 256, 256);
+				graphics.blit(GuiPipeline.TEXTURED, MOD_ICONS_TEXTURE, x, y, 0, 9, textureWidth[comfortHeartFrame], 9, 256, 256);
 			}
 			if (column == (comfortSheen / 2) - 1 && comfortHeartFrame == 0) {
-				graphics.blit(RenderPipelines.GUI_TEXTURED, MOD_ICONS_TEXTURE, x + 5, y, 5, 9, 4, 9, 256, 256);
+				graphics.blit(GuiPipeline.TEXTURED, MOD_ICONS_TEXTURE, x + 5, y, 5, 9, 4, 9, 256, 256);
 			}
 		}
 	}

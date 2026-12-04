@@ -31,9 +31,9 @@ public class SoundDefinitions extends FabricSoundsProvider
 		this.generateNewSound(exporter, ModSounds.ITEM_SKILLET_ATTACK_WEAK, "block/skillet/attack_weak", 1, false);
 		this.generateNewSoundWithSubtitle(exporter, ModSounds.BLOCK_SKILLET_SIZZLE, "block/skillet/sizzle", 3);
 
-		this.generateExistingSoundWithSubtitle(exporter, ModSounds.BLOCK_CUTTING_BOARD_CARVE, SoundEvents.WOOD_PLACE);
-		this.generateExistingSoundWithSubtitle(exporter, ModSounds.BLOCK_CUTTING_BOARD_PLACE, SoundEvents.WOOD_PLACE);
-		this.generateExistingSoundWithSubtitle(exporter, ModSounds.BLOCK_CUTTING_BOARD_REMOVE, SoundEvents.WOOD_HIT);
+		this.generateExistingSoundWithSubtitle(exporter, ModSounds.BLOCK_CUTTING_BOARD_CARVE, SoundEvents.WOOD.placeSound().get().value());
+		this.generateExistingSoundWithSubtitle(exporter, ModSounds.BLOCK_CUTTING_BOARD_PLACE, SoundEvents.WOOD.placeSound().get().value());
+		this.generateExistingSoundWithSubtitle(exporter, ModSounds.BLOCK_CUTTING_BOARD_REMOVE, SoundEvents.WOOD.hitSound().get().value());
 		this.generateExistingSoundWithSubtitle(exporter, ModSounds.BLOCK_STOVE_CRACKLE, SoundEvents.CAMPFIRE_CRACKLE);
 		this.generateExistingSoundWithSubtitle(exporter, ModSounds.BLOCK_ROPE_FENCE_GATE_CLOSE, SoundEvents.LEAD_TIED);
 		this.generateExistingSoundWithSubtitle(exporter, ModSounds.BLOCK_ROPE_FENCE_GATE_OPEN, SoundEvents.LEAD_UNTIED);
@@ -41,7 +41,7 @@ public class SoundDefinitions extends FabricSoundsProvider
 		this.generateExistingSoundWithSubtitle(exporter, ModSounds.BLOCK_CABINET_OPEN, SoundEvents.BARREL_OPEN);
 		this.generateExistingSoundWithSubtitle(exporter, ModSounds.BLOCK_TOMATOES_PICK_TOMATOES, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES);
 		this.generateExistingSoundWithSubtitle(exporter, ModSounds.BLOCK_FOOD_TAKE_PORTION, SoundEvents.ARMOR_EQUIP_GENERIC.value());
-		this.generateExistingSoundWithSubtitle(exporter, ModSounds.BLOCK_FOOD_SLICE, SoundEvents.WOOL_BREAK);
+		this.generateExistingSoundWithSubtitle(exporter, ModSounds.BLOCK_FOOD_SLICE, SoundEvents.WOOL.breakSound().get().value());
 		this.generateExistingSoundWithSubtitle(exporter, ModSounds.ENTITY_ROTTEN_TOMATO_THROW, SoundEvents.SNOWBALL_THROW);
 		this.generateExistingSoundWithSubtitle(exporter, ModSounds.ENTITY_ROTTEN_TOMATO_HIT, SoundEvents.SLIME_ATTACK);
 

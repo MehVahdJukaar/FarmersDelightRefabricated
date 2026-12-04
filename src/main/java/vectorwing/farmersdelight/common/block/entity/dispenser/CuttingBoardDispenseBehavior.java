@@ -1,10 +1,9 @@
 package vectorwing.farmersdelight.common.block.entity.dispenser;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
-import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
-import net.minecraft.world.item.Item;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -13,43 +12,30 @@ import net.minecraft.world.level.block.state.BlockState;
 import vectorwing.farmersdelight.common.block.CuttingBoardBlock;
 import vectorwing.farmersdelight.common.block.entity.CuttingBoardBlockEntity;
 
-import java.util.HashMap;
-
 /**
  * Uses the given item as a tool when facing a Cutting Board.
  */
-public class CuttingBoardDispenseBehavior extends OptionalDispenseItemBehavior
+public class CuttingBoardDispenseBehavior implements DispenseBehavior
 {
-	private static final HashMap<Item, DispenseItemBehavior> DISPENSE_ITEM_BEHAVIOR_HASH_MAP = new HashMap<>();
 	public static final CuttingBoardDispenseBehavior INSTANCE = new CuttingBoardDispenseBehavior();
 
-	public static void registerBehaviour(Item item, CuttingBoardDispenseBehavior behavior) {
-		DISPENSE_ITEM_BEHAVIOR_HASH_MAP.put(item, DispenserBlock.DISPENSER_REGISTRY.get(item)); // Save the old behaviours so they can be used later
-		DispenserBlock.registerBehavior(item, behavior);
-	}
-
 	@Override
-	public final ItemStack dispense(BlockSource source, ItemStack stack) {
-		if (tryDispenseStackOnCuttingBoard(source, stack)) {
-			this.playSound(source); // I added this because I completely overrode the super implementation which had the sounds.
-			this.playAnimation(source, source.state().getValue(DispenserBlock.FACING)); // see above, same reasoning
-			return stack;
-		}
-		return DISPENSE_ITEM_BEHAVIOR_HASH_MAP.get(stack.getItem()).dispense(source, stack); // Not targeted on cutting board, use vanilla/other mods behaviour
-	}
-
-	public boolean tryDispenseStackOnCuttingBoard(BlockSource source, ItemStack stack) {
-		setSuccess(false);
+	public DispenseResult execute(BlockSource source, ItemStack dispensed) {
 		Level level = source.level();
 		BlockPos pos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
 		BlockState state = level.getBlockState(pos);
 		Block block = state.getBlock();
 		if (block instanceof CuttingBoardBlock && level.getBlockEntity(pos) instanceof CuttingBoardBlockEntity cuttingBoard) {
-			if (!cuttingBoard.isEmpty() && cuttingBoard.processStoredItemUsingTool(stack, null)) {
-				setSuccess(true);
+			if (!cuttingBoard.isEmpty()) {
+				cuttingBoard.processStoredItemUsingTool(dispensed, null);
 			}
-			return true;
+			return DispenseResult.success(dispensed);
 		}
-		return false;
+		return DispenseResult.failure();
+	}
+
+	@Override
+	public MapCodec<? extends DispenseBehavior> codec() {
+		return MapCodec.unit(INSTANCE);
 	}
 }

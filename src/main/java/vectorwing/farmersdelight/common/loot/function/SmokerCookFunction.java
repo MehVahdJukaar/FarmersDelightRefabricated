@@ -10,6 +10,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.SmokingRecipe;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import vectorwing.farmersdelight.FarmersDelight;
@@ -44,7 +45,12 @@ public class SmokerCookFunction extends LootItemConditionalFunction
 		}
 	}
 
-    @Override
+	@Override
+	protected void validateCustom(ValidationContext context) {
+
+	}
+
+	@Override
     public MapCodec<? extends LootItemConditionalFunction> codec() {
         return CODEC;
     }

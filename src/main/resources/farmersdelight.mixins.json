@@ -31,14 +31,15 @@
     "HideBlockBreakProgressMixin",
     "refabricated.AbstractRecipeBookScreenAccessor",
     "refabricated.CuboidItemModelWrapperAccessor",
-    "refabricated.HangingSignEditScreenMixin",
     "refabricated.GhostSlotsInvoker",
     "refabricated.GuiGraphicsExtractorAccessor",
+    "refabricated.HangingSignEditScreenMixin",
     "refabricated.HumanoidMobRendererMixin",
     "refabricated.HumanoidModelMixin",
     "refabricated.HumanoidRenderStateMixin",
     "refabricated.SearchRecipeBookCategoryMixin",
-    "refabricated.SignEditScreenMixin"
+    "refabricated.SignEditScreenMixin",
+    "refabricated.SlotWidgetMixin"
   ],
   "plugin": "vectorwing.farmersdelight.common.mixin.refabricated.FarmersDelightMixinPlugin",
   "injectors": {

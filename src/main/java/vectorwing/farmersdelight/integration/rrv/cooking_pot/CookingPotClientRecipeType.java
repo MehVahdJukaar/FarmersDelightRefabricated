@@ -45,29 +45,6 @@ public class CookingPotClientRecipeType implements ReliableClientRecipeType {
         return FarmersDelight.id("textures/gui/eiv/cooking_pot.png");
     }
 
-
-    @Override
-    public int getSlotCount() {
-        return 8;
-    }
-
-    @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-
-        //Input slots
-        for (int y = 0; y < 2; y++) {
-            for (int x = 0; x < 3; x++) {
-                slotDefinition.addItemSlot(x + y * 3, 9 + x * 18,  7 + y * 18);
-            }
-        }
-
-        //Result Slot
-        slotDefinition.addItemSlot(6, 103, 45);
-        // Container Slot
-        slotDefinition.addItemSlot(7, 71, 45);
-
-    }
-
     @Override
     public List<ItemStack> getCraftReferences() {
         return List.of(new ItemStack(ModItems.COOKING_POT.get()));

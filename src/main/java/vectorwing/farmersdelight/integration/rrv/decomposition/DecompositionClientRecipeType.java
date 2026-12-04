@@ -34,22 +34,6 @@ public class DecompositionClientRecipeType implements ReliableClientRecipeType {
     }
 
     @Override
-    public int getSlotCount() {
-        return 3;
-    }
-
-    @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-        //Tell RRV where your slots are located by calling slotDefinition.addItemSlot();
-        //NOTE: Slot position is relative to your gui texture
-
-        slotDefinition.addItemSlot(0, 9, 26);
-        slotDefinition.addItemSlot(1, 93, 26);
-        slotDefinition.addItemSlot(2, 64, 52);
-
-    }
-
-    @Override
     public Identifier getId() {
         return FarmersDelight.id("decomposition");
     }

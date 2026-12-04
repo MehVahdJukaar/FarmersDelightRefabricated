@@ -10,7 +10,7 @@ public class ItemHandlerSlot extends Slot {
     private final ItemHandler itemHandler;
 
     public ItemHandlerSlot(ItemHandler inventoryIn, int index, int xPosition, int yPosition) {
-        super(EMPTY_INVENTORY, index, xPosition, yPosition);
+        super(EMPTY_INVENTORY, index, xPosition, yPosition, Section.INPUT);
         this.itemHandler = inventoryIn;
     }
 

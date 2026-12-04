@@ -147,7 +147,7 @@ public class CuttingBoardBlock extends BaseEntityBlock implements SimpleWaterlog
 
 	@Override
 	public FluidState getFluidState(BlockState state) {
-		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
 	}
 
 	@Override
@@ -225,7 +225,7 @@ public class CuttingBoardBlock extends BaseEntityBlock implements SimpleWaterlog
 							heldStack.shrink(1);
 						}
 						Vec3 centerPos = Vec3.atCenterOf(pos);
-						level.playSound(null, centerPos.x(), centerPos.y(), centerPos.z(), SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1.0F, 0.8F);
+						level.playSound(null, centerPos.x(), centerPos.y(), centerPos.z(), SoundEvents.WOOD.placeSound().get(), SoundSource.BLOCKS, 1.0F, 0.8F);
 						return InteractionResult.SUCCESS;
 					}
 				}

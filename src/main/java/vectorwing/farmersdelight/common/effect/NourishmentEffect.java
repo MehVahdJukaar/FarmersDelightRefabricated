@@ -27,7 +27,7 @@ public class NourishmentEffect extends MobEffect
 			FoodData foodData = player.getFoodData();
             boolean isPlayerHealingWithHunger =
                     serverLevel.getGameRules().get(GameRules.NATURAL_HEALTH_REGENERATION)
-                            && player.isHurt()
+                            && player.canHealNaturally()
                             && foodData.getFoodLevel() >= 18;
             if (!isPlayerHealingWithHunger) {
                 float exhaustion = ((FoodDataAccessor)foodData).fdrf$getExhaustionLevel();

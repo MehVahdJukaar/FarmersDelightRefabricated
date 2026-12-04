@@ -136,7 +136,7 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock {
 		if (maybeRecipe.isEmpty()) return InteractionResult.TRY_WITH_EMPTY_HAND;
 		boolean placeFoodSuccess = stoveEntity.placeFood(player, player.getAbilities().instabuild ? heldStack.copy() : heldStack, maybeRecipe.get());
 		if (!placeFoodSuccess) return InteractionResult.CONSUME;
-		level.playSound(null, pos, SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 0.5F, 1.0F);
+		level.playSound(null, pos, SoundEvents.LANTERN.placeSound().get(), SoundSource.BLOCKS, 0.5F, 1.0F);
 		return InteractionResult.SUCCESS_SERVER;
 	}
 
