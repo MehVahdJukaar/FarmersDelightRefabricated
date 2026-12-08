@@ -39,4 +39,12 @@ public class MathUtils
 			return net.minecraft.util.Mth.floor(f * 14.0F) + (i > 0 ? 1 : 0);
 		}
 	}
+
+	public static int clamp(final int value, final int min, final int max) {
+		return Math.min(Math.max(value, min), max);
+	}
+
+	public static float clamp(final float value, final float min, final float max) {
+		return value < min ? min : Math.min(value, max);
+	}
 }

@@ -40,6 +40,7 @@ import vectorwing.farmersdelight.common.block.entity.SkilletBlockEntity;
 import vectorwing.farmersdelight.common.registry.ModBlockEntityTypes;
 import vectorwing.farmersdelight.common.registry.ModSounds;
 import vectorwing.farmersdelight.common.tag.ModTags;
+import vectorwing.farmersdelight.common.utility.MathUtils;
 
 public class SkilletBlock extends BaseEntityBlock implements SimpleWaterloggedBlock
 {
@@ -202,6 +203,6 @@ public class SkilletBlock extends BaseEntityBlock implements SimpleWaterloggedBl
 
 		int result = (int) (cookingSeconds * cookingTimeReduction) * 20;
 
-		return Math.clamp(result, MINIMUM_COOKING_TIME, originalCookingTime);
+		return MathUtils.clamp(result, MINIMUM_COOKING_TIME, originalCookingTime);
 	}
 }

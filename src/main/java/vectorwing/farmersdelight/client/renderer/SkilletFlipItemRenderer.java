@@ -26,6 +26,7 @@ import vectorwing.farmersdelight.common.item.SkilletItem;
 import vectorwing.farmersdelight.common.item.component.ItemStackWrapper;
 import vectorwing.farmersdelight.common.mixin.refabricated.CuboidItemModelWrapperAccessor;
 import vectorwing.farmersdelight.common.registry.ModDataComponents;
+import vectorwing.farmersdelight.common.utility.MathUtils;
 import vectorwing.farmersdelight.refabricated.duck.SkilletEntityRenderState;
 
 import java.util.function.Consumer;
@@ -107,7 +108,7 @@ public class SkilletFlipItemRenderer implements ItemModel {
                 if (argument.flipTimestamp != -1 && argument.displayContext != ItemDisplayContext.GUI) {
                     float partialTicks = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
                     animation = ((gameTime - argument.flipTimestamp) + partialTicks) / SkilletItem.FLIP_TIME;
-                    animation = Math.clamp(animation, 0, 1);
+                    animation = MathUtils.clamp(animation, 0, 1);
                     float maxH = 0.4F;
                     poseStack.translate(0, maxH * Mth.sin(animation * Mth.PI), 0);
                     float rotationAnimation = argument.flipped ? animation + 1.0F : animation;
@@ -204,7 +205,7 @@ public class SkilletFlipItemRenderer implements ItemModel {
 
         float partialTicks = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
         float animation = ((level.getGameTime() - time) + partialTicks) / SkilletItem.FLIP_TIME;
-        animation = Math.clamp(animation, 0, 1);
+        animation = MathUtils.clamp(animation, 0, 1);
 
         if (arm == HumanoidArm.LEFT) {
             model.leftArm.xRot = (-Mth.sin(animation * Mth.TWO_PI) * 15 - 20) * (float) (Math.PI / 180.0);
