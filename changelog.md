@@ -5,3 +5,4 @@
 
 ### Fixed
 - REI support.
+- Crash when hovering over Skillets.
