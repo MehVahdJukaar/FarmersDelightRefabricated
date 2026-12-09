@@ -1,2 +1,7 @@
-### Fixes
-- Launchpad compatibility.
+### Changed
+- Updated Rusyn translation.
+- Updated Czech translation.
+- Updated Korean translation.
+
+### Fixed
+- REI support.
