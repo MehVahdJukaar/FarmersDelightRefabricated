@@ -18,7 +18,6 @@
     "refabricated.FoodDataAccessor",
     "refabricated.GameRulesTypeAccessor",
     "refabricated.ItemStackMixin",
-    "refabricated.LevelMixin",
     "refabricated.LivingEntityMixin",
     "refabricated.MinecraftServerMixin",
     "refabricated.PlayerMixin",
