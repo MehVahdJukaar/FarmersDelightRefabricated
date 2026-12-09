@@ -1,5 +1,8 @@
 {
   "minVersion": "0.8",
+  "mixinextras": {
+    "minVersion": "0.5.0"
+  },
   "required": true,
   "package": "vectorwing.farmersdelight.common.mixin",
   "compatibilityLevel": "JAVA_21",
@@ -18,7 +21,7 @@
     "refabricated.FoodDataAccessor",
     "refabricated.GameRulesTypeAccessor",
     "refabricated.ItemStackMixin",
-    "refabricated.LevelMixin",
+    "refabricated.LevelChunkMixin",
     "refabricated.LivingEntityMixin",
     "refabricated.MinecraftServerMixin",
     "refabricated.PlayerMixin",
