@@ -439,7 +439,7 @@
   "farmersdelight.configuration.canvasSignDarkBackgroundList": "Plátěné cedule s tmavým pozadím",
   "farmersdelight.configuration.canvasSignDarkBackgroundList.tooltip": "Seznam barev barviv, které – pokud jsou použity jako barva pozadí plátěné cedule – zajistí, že text bude po umístění cedule ve výchozím nastavení bílý.",
   "farmersdelight.configuration.richSoilBoostChance": "Šance na urychlení růstu v úrodné půdě",
-  "farmersdelight.configuration.richSoilBoostChance.tooltip": "Šance (vyjádřená desetinným číslem), že úrodná půda (Rich Soil) urychlí růst plodiny na ní zasazené (podobně jako kostní moučka).
+  "farmersdelight.configuration.richSoilBoostChance.tooltip": "Šance (vyjádřená desetinným číslem), že úrodná půda (Rich Soil) urychlí růst plodiny na ní zasazené (podobně jako kostní moučka).",
   "farmersdelight.configuration.enableVanillaCropCrates": "Bedny na plodiny ze základní hry",
   "farmersdelight.configuration.enableVanillaCropCrates.tooltip": "Pokud je povoleno, bude možné vyrobit úložné bedny (3x3) pro plodiny ze základní hry (podobně jako v módech Quark a Thermal Cultivation).",
   "farmersdelight.configuration.cuttingBoardFortuneBonus": "Bonus Štěstí (Fortune) pro krájecí prkénko",
@@ -453,7 +453,7 @@
   "farmersdelight.configuration.enableCuttingBoardDispenserBehavior": "Interakce dávkovače s krájecím prkénkem",
   "farmersdelight.configuration.enableCuttingBoardDispenserBehavior.tooltip": "Pokud je povoleno, bude dávkovač (Dispenser) schopen pracovat s krájecím prkénkem umístěným před ním, přičemž k samotnému krájení využije předměty uložené uvnitř dávkovače.",
   "farmersdelight.configuration.enableStackableSoupItems": "Polévky v miskách lze skládat do hromádek",
-  "farmersdelight.configuration.enableStackableSoupItems.tooltip": "Pokud je povoleno, bude možné skládat do hromádek (až po 16 kusech) jakékoli jídlo v misce uvedené v následujícím seznamu – podobně jako u jídel z módu Farmer's Delight." jídla.",
+  "farmersdelight.configuration.enableStackableSoupItems.tooltip": "Pokud je povoleno, bude možné skládat do hromádek (až po 16 kusech) jakékoli jídlo v misce uvedené v následujícím seznamu – podobně jako u jídel z módu Farmer's Delight.",
   "farmersdelight.configuration.soupItemList": "Položky polévek",
   "farmersdelight.configuration.soupItemList.tooltip": "Seznam vybraných potravin. Aby byly zahrnuty, musí v kódu dědit třídu BowlFoodItem. Výchozí nastavení zahrnuje základní (vanilla) polévky a dušené pokrmy.",
   "farmersdelight.configuration.generateFDChestLoot": "Generovat kořist z modu v truhlách",
