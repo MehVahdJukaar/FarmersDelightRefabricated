@@ -535,7 +535,7 @@
   "farmersdelight.configuration.enableComfortHealthOverlay": "편안함 효과 오버레이",
   "farmersdelight.configuration.enableComfortHealthOverlay.tooltip": "활성화되었을 때, 편안함 효과가 있는 동안 체력 게이지 위에 스크롤 오버레이가 표시됩니다.",
   "farmersdelight.configuration.enableFoodEffectTooltip": "음식 효과 툴팁",
-  "farmersdelight.configuration.enableFoodEffectTooltip.tooltip": "활성화되었을 때, 음식 아이템 툴팁에 섭취시 획득하는 효과를 표시합니다. 마인크래프트와 이 모드의 음식 모두에 적용됩니다."
+  "farmersdelight.configuration.enableFoodEffectTooltip.tooltip": "활성화되었을 때, 음식 아이템 툴팁에 섭취시 획득하는 효과를 표시합니다. 마인크래프트와 이 모드의 음식 모두에 적용됩니다.",
 
   "gui.farmersdelight.open_mod_page": "모드 페이지 열기",
   "farmersdelight.configuration.open_mod_page": "%s CurseForge 페이지 열기",
