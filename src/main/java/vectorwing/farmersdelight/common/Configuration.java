@@ -46,9 +46,6 @@ public class Configuration {
     public static Supplier<Boolean> GENERATE_VILLAGE_COMPOST_HEAPS;
     public static Supplier<Boolean> GENERATE_VILLAGE_FARM_FD_CROPS;
 
-	public static final String CATEGORY_DEBUG = "debug";
-	public static Supplier<Boolean> ENABLE_TOMATO_ROPE_PERMANENCE;
-
 	// CLIENT
 	public static final String CATEGORY_CLIENT = "client";
 
@@ -113,13 +110,6 @@ public class Configuration {
 			.define("generateVillageCompostHeaps", true);
 		GENERATE_VILLAGE_FARM_FD_CROPS = COMMON_BUILDER.comment("If enabled, crops from Farmer's Delight will sometimes replace standard crops in village farm plots.")
 			.define("generateFDCropsOnVillageFarms", true);
-		COMMON_BUILDER.pop();
-
-		COMMON_BUILDER.push(CATEGORY_DEBUG);
-		ENABLE_TOMATO_ROPE_PERMANENCE = COMMON_BUILDER
-			.comment("Tomato crops hanging on rope will force-place a Rope block when broken. Due to technical limitations, this affects things such as commands, making them fail to 'setblock' at first.")
-			.comment("Disable this if this block is preventing you from editing a region in creative or with commands. For normal gameplay, I recommend leaving this enabled.")
-			.define("enableTomatoRopePermanence", true);
 		COMMON_BUILDER.pop();
 
 		COMMON_BUILDER.pop();

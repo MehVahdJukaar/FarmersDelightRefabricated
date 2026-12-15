@@ -247,7 +247,7 @@ public class TomatoBlock extends CropBlock
 			ticks.scheduleTick(pos, this, 1);
 		}
 
-		return super.updateShape(state, level, ticks, pos, directionToNeighbour, neighbourPos, neighbourState, random);
+		return state;
 	}
 
 	@Deprecated(forRemoval = true)
