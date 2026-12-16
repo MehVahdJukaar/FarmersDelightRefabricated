@@ -1,8 +1,4 @@
-### Changed
-- Updated Rusyn translation.
-- Updated Czech translation.
-- Updated Korean translation.
-
 ### Fixed
-- REI support.
-- Crash when hovering over Skillets.
+- Fixed breaking tomatoes on rope not dropping rope.
+- Fixed Czech translation.
+- Fixed Korean translation.
