@@ -15,6 +15,7 @@
   "block.farmersdelight.cherry_cabinet": "Вишнёвая кладовая",
   "block.farmersdelight.bamboo_cabinet": "Бамбуковая кладовая",
   "block.farmersdelight.pale_oak_cabinet": "Кладовая из бледного дуба",
+  "block.farmersdelight.poplar_cabinet": "Кладовая из тополя",
   "block.farmersdelight.crimson_cabinet": "Багровая кладовая",
   "block.farmersdelight.warped_cabinet": "Искажённая кладовая",
   "block.farmersdelight.rope": "Верёвка",
@@ -133,6 +134,7 @@
   "block.farmersdelight.sweet_berry_cheesecake": "Чизкейк со сладкими ягодами",
   "block.farmersdelight.chocolate_pie": "Шоколадный пирог",
   "block.farmersdelight.pumpkin_pie": "Тыквенный пирог",
+  "block.farmersdelight.straw_bed": "Соломенная кровать",
 
   "item.farmersdelight.tomato": "Томат",
   "item.farmersdelight.cabbage": "Капуста",
@@ -187,6 +189,7 @@
   "item.farmersdelight.earthworm": "Дождевой червь",
 
   "item.farmersdelight.flint_knife": "Кремневый нож",
+  "item.farmersdelight.copper_knife": "Медный нож",
   "item.farmersdelight.iron_knife": "Железный нож",
   "item.farmersdelight.golden_knife": "Золотой нож",
   "item.farmersdelight.diamond_knife": "Алмазный нож",
