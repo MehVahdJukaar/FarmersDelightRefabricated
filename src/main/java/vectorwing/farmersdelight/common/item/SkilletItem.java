@@ -62,9 +62,9 @@ public class SkilletItem extends BlockItem
 
 	@Override
 	public boolean allowComponentsUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
-		if (compareComponents(oldStack, newStack, ModDataComponents.SKILLET_FLIP_TIMESTAMP.get()) ||
-			compareComponents(oldStack, newStack, ModDataComponents.COOKING_TIME_LENGTH.get()) ||
-			compareComponents(oldStack, newStack, ModDataComponents.SKILLET_INGREDIENT.get())) {
+		if (!compareComponents(oldStack, newStack, ModDataComponents.SKILLET_FLIP_TIMESTAMP.get()) ||
+			!compareComponents(oldStack, newStack, ModDataComponents.COOKING_TIME_LENGTH.get()) ||
+			!compareComponents(oldStack, newStack, ModDataComponents.SKILLET_INGREDIENT.get())) {
 			return false;
 		}
 
@@ -72,11 +72,12 @@ public class SkilletItem extends BlockItem
 	}
 
 	// Refabricated: Slightly more readable way of handling what FD does.
+	@SuppressWarnings("DataFlowIssue")
 	private static boolean compareComponents(ItemStack oldStack, ItemStack newStack, DataComponentType<?> componentType) {
 		if (!oldStack.has(componentType) || !newStack.has(componentType))
 			return false;
 
-		return !oldStack.get(componentType).equals(newStack.get(componentType));
+		return oldStack.get(componentType).equals(newStack.get(componentType));
 	}
 
 	public static ItemAttributeModifiers createAttributes(Tier tier, float attackDamage, float attackSpeed) {
