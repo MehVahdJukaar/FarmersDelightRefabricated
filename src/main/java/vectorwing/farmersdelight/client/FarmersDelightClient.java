@@ -5,7 +5,6 @@ import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.PictureInPictureRendererRegistry;
-import net.fabricmc.fabric.api.event.client.player.ClientPlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.client.player.ClientPreAttackCallback;
 import net.minecraft.client.renderer.item.ItemModels;
 import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
@@ -15,7 +14,6 @@ import vectorwing.farmersdelight.client.event.TooltipEvents;
 import vectorwing.farmersdelight.client.gui.renderer.GuiCanvasSignRenderer;
 import vectorwing.farmersdelight.client.model.SkilletCookingConditionalItemModelProperty;
 import vectorwing.farmersdelight.client.renderer.SkilletFlipItemRenderer;
-import vectorwing.farmersdelight.common.block.HangingTomatoBlock;
 import vectorwing.farmersdelight.common.item.SkilletItem;
 import vectorwing.farmersdelight.common.network.ModNetworking;
 import vectorwing.farmersdelight.common.network.payload.FlipSkilletPayload;
@@ -42,8 +40,6 @@ public class FarmersDelightClient implements ClientModInitializer {
             }
             return false;
         });
-
-		ClientPlayerBlockBreakEvents.AFTER.register(HangingTomatoBlock::afterClientBlockBreak);
 
         // rendering stuff
         PictureInPictureRendererRegistry.register(ctx -> new GuiCanvasSignRenderer(ctx.bufferSource()));

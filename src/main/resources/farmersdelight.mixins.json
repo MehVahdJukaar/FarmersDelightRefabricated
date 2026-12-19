@@ -21,7 +21,6 @@
     "refabricated.FoodDataAccessor",
     "refabricated.GameRulesTypeAccessor",
     "refabricated.ItemStackMixin",
-    "refabricated.LevelChunkMixin",
     "refabricated.LivingEntityMixin",
     "refabricated.MinecraftServerMixin",
     "refabricated.PlayerMixin",
@@ -29,6 +28,7 @@
     "refabricated.RecipeBookSettingsTypeSettingsInvoker",
     "refabricated.RecipeBookTypeMixin",
     "refabricated.RecipeManagerMixin",
+    "refabricated.ServerPlayerGameModeMixin",
     "refabricated.ServerRecipeBookMixin"
   ],
   "client": [
@@ -41,6 +41,7 @@
     "refabricated.HumanoidMobRendererMixin",
     "refabricated.HumanoidModelMixin",
     "refabricated.HumanoidRenderStateMixin",
+    "refabricated.MultiPlayerGameModeMixin",
     "refabricated.SearchRecipeBookCategoryMixin"
   ],
   "injectors": {

@@ -2,7 +2,6 @@ package vectorwing.farmersdelight;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
-import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.minecraft.resources.Identifier;
@@ -12,7 +11,6 @@ import org.slf4j.LoggerFactory;
 import vectorwing.farmersdelight.common.CommonSetup;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.block.CuttingBoardBlock;
-import vectorwing.farmersdelight.common.block.HangingTomatoBlock;
 import vectorwing.farmersdelight.common.block.RichSoilBlock;
 import vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity;
 import vectorwing.farmersdelight.common.block.entity.CuttingBoardBlockEntity;
@@ -88,8 +86,6 @@ public class FarmersDelight implements ModInitializer
 
 		ServerPlayerEvents.JOIN.register(serverPlayer ->
 				ServerPlayNetworking.send(serverPlayer, new SendNaturalRegenerationValuePayload(serverPlayer.level().getGameRules().get(GameRules.NATURAL_HEALTH_REGENERATION))));
-
-		PlayerBlockBreakEvents.BEFORE.register(HangingTomatoBlock::beforeBlockBreak);
 
         // Synchronize recipe serializers for JEI/RRV/other recipe viewers
         RecipeSynchronization.synchronizeRecipeSerializer(ModRecipeSerializers.COOKING.get());
