@@ -6,8 +6,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -31,17 +29,9 @@ public class HangingTomatoBlock extends TomatoBlock
 	}
 
 	@Override
-	public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-		if (level instanceof ServerLevel serverLevel) {
-			//must be placed tick after otherwise loot table will be wrong
-			//TODO: alternatively we could have manually dropped loot
-			serverLevel.getServer().execute(() -> {
-				if (serverLevel.getBlockState(pos).isAir()){
-					placeRope(serverLevel, pos);
-				}
-			});
-		}
-		return super.playerWillDestroy(level, pos, state, player);
+	protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+		if (Configuration.ENABLE_TOMATO_ROPE_PERMANENCE.get() && !movedByPiston)
+			placeRope(level, pos);
 	}
 
 	public static boolean placeRope(LevelAccessor level, BlockPos pos) {
