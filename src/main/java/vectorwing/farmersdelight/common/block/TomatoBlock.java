@@ -280,7 +280,6 @@ public class TomatoBlock extends CropBlock
 		return state;
 	}
 
-	@Deprecated(forRemoval = true)
 	@Override
 	public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity, ItemStack stack) {
 		super.playerDestroy(level, player, pos, state, blockEntity, stack);
