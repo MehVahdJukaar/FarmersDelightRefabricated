@@ -15,7 +15,7 @@ import vectorwing.farmersdelight.common.block.CanvasRugBlock;
 public abstract class HideBlockBreakProgressMixin
 {
 	@ModifyVariable(
-		method = "renderBreakingTexture(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/BlockAndTintGetter;Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;Lnet/neoforged/neoforge/client/model/data/ModelData;)V",
+		method = "renderBreakingTexture",
 		at = @At("HEAD"),
 		argsOnly = true)
 	private VertexConsumer hideBlockDamage(VertexConsumer original, BlockState state) {
