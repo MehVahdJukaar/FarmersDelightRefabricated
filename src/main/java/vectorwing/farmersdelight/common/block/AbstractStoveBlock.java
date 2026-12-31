@@ -15,6 +15,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -27,6 +28,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.pathfinder.PathType;
@@ -37,12 +39,17 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 import vectorwing.farmersdelight.common.block.entity.AbstractStoveBlockEntity;
 import vectorwing.farmersdelight.common.registry.ModDamageTypes;
+import vectorwing.farmersdelight.common.tag.ModTags;
+import vectorwing.farmersdelight.common.utility.ItemUtils;
 import vectorwing.farmersdelight.common.utility.MathUtils;
 import vectorwing.farmersdelight.refabricated.ItemAbility;
 
-@SuppressWarnings("deprecation")
-public abstract class AbstractStoveBlock extends BaseEntityBlock {
-	public static final Property<Direction> FACING = HorizontalDirectionalBlock.FACING;
+import java.util.Optional;
+
+@SuppressWarnings({"deprecation", "removal"})
+public abstract class AbstractStoveBlock extends BaseEntityBlock
+{
+	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 	public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
 	private static final VoxelShape GRILLING_AREA = Block.box(3.0F, 0.0F, 3.0F, 13.0F, 1.0F, 13.0F);
@@ -65,65 +72,33 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock {
 	@Override
 	public InteractionResult useItemOn(ItemStack heldStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		if (state.getValue(LIT)) {
-			var extinguishResult = tryToExtinguish(heldStack, state, level, pos, player, hand, hit);
-			if (extinguishResult != InteractionResult.TRY_WITH_EMPTY_HAND) return extinguishResult;
-		} else {
-			var igniteResult = tryToIgnite(heldStack, state, level, pos, player, hand, hit);
-			if (igniteResult != InteractionResult.TRY_WITH_EMPTY_HAND) return igniteResult;
+			if (heldStack.is(ConventionalItemTags.WATER_BUCKETS)) {
+				level.playSound(player, pos, SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.BLOCKS, 1.0F, 1.0F);
+				updateBlock(player, level, pos);
+				level.setBlock(pos, state.setValue(LIT, false), 11);
+				if (!player.getAbilities().instabuild) player.setItemInHand(hand, Optional.ofNullable(heldStack.getCraftingRemainder()).map(ItemStackTemplate::create).orElse(ItemStack.EMPTY));
+				return InteractionResult.SUCCESS_SERVER;
+			}
 		}
-
 		return tryToPlaceFoodItem(heldStack, state, level, pos, player, hand, hit);
 	}
 
-	protected InteractionResult tryToIgnite(ItemStack heldStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-		Item heldItem = heldStack.getItem();
-
-		if (heldItem instanceof FlintAndSteelItem) {
-			if (!level.isClientSide()) {
-				level.playSound(null, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1.0F, MathUtils.RAND.nextFloat() * 0.4F + 0.8F);
+	@Nullable
+	public BlockState getToolModifiedState(BlockState state, UseOnContext context, ItemAbility itemAbility, boolean simulate) {
+		if (state.getValue(LIT)) {
+			if (itemAbility == ItemAbility.SHOVEL_DOUSE) {
+				if (!simulate) updateBlock(context.getPlayer(), context.getLevel(), context.getClickedPos());
+				return state.setValue(LIT, false);
 			}
-			ignite(player, level, pos, state);
-			heldStack.hurtAndBreak(1, player, hand.asEquipmentSlot());
-			return InteractionResult.SUCCESS;
+		} else {
+			// The latter is made for TConstruct
+			// Ref: https://github.com/SlimeKnights/TinkersConstruct/blob/6a2caaf261b26f61807f86318ade6dd655f66251/src/main/java/slimeknights/tconstruct/tools/modules/interaction/PlaceFireModule.java#L62
+			if (itemAbility == ItemAbility.FIRESTARTER_LIGHT) {
+				if (!simulate) updateBlock(context.getPlayer(), context.getLevel(), context.getClickedPos());
+				return state.setValue(LIT, true);
+			}
 		}
-
-		if (heldItem instanceof FireChargeItem) {
-			if (!level.isClientSide()) {
-				level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 1.0F, (MathUtils.RAND.nextFloat() - MathUtils.RAND.nextFloat()) * 0.2F + 1.0F);
-			}
-			ignite(player, level, pos, state);
-			if (!player.getAbilities().instabuild) {
-				heldStack.shrink(1);
-			}
-			return InteractionResult.SUCCESS;
-		}
-
-		return InteractionResult.TRY_WITH_EMPTY_HAND;
-	}
-
-	protected InteractionResult tryToExtinguish(ItemStack heldStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-		if (ItemAbility.SHOVEL_DIG.canPerformAction(heldStack)) {
-			if (!level.isClientSide()) {
-				level.levelEvent(null, LevelEvent.SOUND_EXTINGUISH_FIRE, pos, 0);
-			}
-			extinguish(player, level, pos, state);
-			heldStack.hurtAndBreak(1, player, hand.asEquipmentSlot());
-			return InteractionResult.SUCCESS;
-		}
-
-		if (heldStack.is(ConventionalItemTags.WATER_BUCKETS)) {
-			if (!level.isClientSide()) {
-				level.playSound(null, pos, SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.BLOCKS, 1.0F, 1.0F);
-			}
-			extinguish(player, level, pos, state);
-			ItemStackTemplate template = heldStack.getCraftingRemainder();
-			if (!player.getAbilities().instabuild && template != null) {
-				player.setItemInHand(hand, template.create());
-			}
-			return InteractionResult.SUCCESS;
-		}
-
-		return InteractionResult.TRY_WITH_EMPTY_HAND;
+		return null;
 	}
 
 	protected InteractionResult tryToPlaceFoodItem(ItemStack heldStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
@@ -140,25 +115,10 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock {
 		return InteractionResult.SUCCESS_SERVER;
 	}
 
-	public void ignite(@Nullable Entity entity, LevelAccessor level, BlockPos pos, BlockState state) {
+	public void updateBlock(@Nullable Entity entity, LevelAccessor level, BlockPos pos) {
 		if (level.getBlockEntity(pos) instanceof AbstractStoveBlockEntity stoveEntity) {
-			stoveEntity.ignite();
+			stoveEntity.markUpdated();
 		}
-		if (level.isClientSide()) return;
-
-		var newState = state.setValue(LIT, true);
-		level.setBlock(pos, newState, 11);
-		level.gameEvent(entity, GameEvent.BLOCK_CHANGE, pos);
-	}
-
-	public void extinguish(@Nullable Entity entity, LevelAccessor level, BlockPos pos, BlockState state) {
-		if (level.getBlockEntity(pos) instanceof AbstractStoveBlockEntity stoveEntity) {
-			stoveEntity.extinguish();
-		}
-		if (level.isClientSide()) return;
-
-		var newState = state.setValue(LIT, false);
-		level.setBlock(pos, newState, 11);
 		level.gameEvent(entity, GameEvent.BLOCK_CHANGE, pos);
 	}
 
@@ -186,6 +146,18 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock {
 		if (entity.isSteppingCarefully()) return;
 		if (!(entity instanceof LivingEntity)) return;
 		entity.hurt(ModDamageTypes.getSimpleDamageSource(level, ModDamageTypes.STOVE_BURN), 1.0F);
+	}
+
+	@Override
+	protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+		if (level.getBlockEntity(pos) instanceof AbstractStoveBlockEntity stoveEntity) {
+			ItemUtils.dropItems(level, pos, stoveEntity.getItems());
+		}
+		super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
+	}
+
+	public static boolean isLitStove(BlockState state) {
+		return state.is(ModTags.Blocks.STOVES) && state.hasProperty(LIT) && state.getValue(LIT);
 	}
 
 	/**
@@ -230,5 +202,85 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock {
 	@Override
 	public BlockState mirror(BlockState state, Mirror mirror) {
 		return state.rotate(mirror.getRotation(state.getValue(FACING)));
+	}
+
+	@Deprecated(forRemoval = true)
+	protected InteractionResult tryToIgnite(ItemStack heldStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+		Item heldItem = heldStack.getItem();
+
+		if (heldItem instanceof FlintAndSteelItem) {
+			if (!level.isClientSide()) {
+				level.playSound(null, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1.0F, MathUtils.RAND.nextFloat() * 0.4F + 0.8F);
+			}
+			ignite(player, level, pos, state);
+			heldStack.hurtAndBreak(1, player, hand);
+			return InteractionResult.SUCCESS;
+		}
+
+		if (heldItem instanceof FireChargeItem) {
+			if (!level.isClientSide()) {
+				level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 1.0F, (MathUtils.RAND.nextFloat() - MathUtils.RAND.nextFloat()) * 0.2F + 1.0F);
+			}
+			ignite(player, level, pos, state);
+			if (!player.getAbilities().instabuild) {
+				heldStack.shrink(1);
+			}
+			return InteractionResult.SUCCESS;
+		}
+
+		return InteractionResult.PASS;
+	}
+
+	@Deprecated(forRemoval = true)
+	protected InteractionResult tryToExtinguish(ItemStack heldStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+		if (ItemAbility.SHOVEL_DIG.canPerformAction(heldStack)) {
+			if (!level.isClientSide()) {
+				level.levelEvent(null, LevelEvent.SOUND_EXTINGUISH_FIRE, pos, 0);
+			}
+			extinguish(player, level, pos, state);
+			heldStack.hurtAndBreak(1, player, hand);
+			return InteractionResult.SUCCESS_SERVER;
+		}
+
+		if (heldStack.is(ConventionalItemTags.WATER_BUCKETS)) {
+			if (!level.isClientSide()) {
+				level.playSound(null, pos, SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.BLOCKS, 1.0F, 1.0F);
+			}
+			extinguish(player, level, pos, state);
+			if (!player.getAbilities().instabuild) player.setItemInHand(hand, Optional.ofNullable(heldStack.getCraftingRemainder()).map(ItemStackTemplate::create).orElse(ItemStack.EMPTY));
+			return InteractionResult.SUCCESS_SERVER;
+		}
+
+		return InteractionResult.PASS;
+	}
+
+	/**
+	 * Use {@link updateBlock} in conjunction with {@link Level#setBlock} instead.
+	 * <p>
+	 * Although generally, do an override of {@link getToolModifiedState} will be a better solution for compatibility.
+	 */
+
+	@Deprecated(forRemoval = true)
+	public void ignite(@Nullable Entity entity, LevelAccessor level, BlockPos pos, BlockState state) {
+		if (level.getBlockEntity(pos) instanceof AbstractStoveBlockEntity stoveEntity) {
+			stoveEntity.ignite();
+		}
+		if (level.isClientSide()) return;
+
+		var newState = state.setValue(LIT, true);
+		level.setBlock(pos, newState, 11);
+		level.gameEvent(entity, GameEvent.BLOCK_CHANGE, pos);
+	}
+
+	@Deprecated(forRemoval = true)
+	public void extinguish(@Nullable Entity entity, LevelAccessor level, BlockPos pos, BlockState state) {
+		if (level.getBlockEntity(pos) instanceof AbstractStoveBlockEntity stoveEntity) {
+			stoveEntity.extinguish();
+		}
+		if (level.isClientSide()) return;
+
+		var newState = state.setValue(LIT, false);
+		level.setBlock(pos, newState, 11);
+		level.gameEvent(entity, GameEvent.BLOCK_CHANGE, pos);
 	}
 }

@@ -4,6 +4,7 @@ import com.google.common.collect.ImmutableList;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.loader.api.FabricLoader;
 import vectorwing.farmersdelight.FarmersDelight;
+import vectorwing.farmersdelight.client.model.SkilletCookingConditionalItemModelProperty;
 import vectorwing.farmersdelight.refabricated.mlconfigs.ConfigBuilder;
 import vectorwing.farmersdelight.refabricated.mlconfigs.ConfigType;
 import vectorwing.farmersdelight.refabricated.mlconfigs.ModConfigHolder;
@@ -12,7 +13,7 @@ import java.util.List;
 import java.util.function.Supplier;
 
 public class Configuration {
-    public static ModConfigHolder COMMON_CONFIG;
+	public static ModConfigHolder COMMON_CONFIG;
     public static ModConfigHolder CLIENT_CONFIG;
 
     // COMMON
