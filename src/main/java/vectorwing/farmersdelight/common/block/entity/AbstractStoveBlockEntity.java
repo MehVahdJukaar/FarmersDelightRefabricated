@@ -117,7 +117,7 @@ public abstract class AbstractStoveBlockEntity extends BlockEntity implements Cl
 		if (stoveEntity.isEmpty()) return;
 		if (stoveEntity.shouldDropItems()) {
 			stoveEntity.dropAllItems();
-			stoveEntity.setChanged();
+			level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(state));
 			return;
 		}
 
@@ -192,10 +192,8 @@ public abstract class AbstractStoveBlockEntity extends BlockEntity implements Cl
 		this.cookingTimes[emptySlotIndex] = recipe.value().cookingTime();
 		this.cookingTimesTotal[emptySlotIndex] = 0;
 		this.items.setStackInSlot(emptySlotIndex, foodStackToPlace.split(1));
-		var state = this.getBlockState();
-		this.level.sendBlockUpdated(this.worldPosition, state, state, Block.UPDATE_ALL);
-		this.level.gameEvent(GameEvent.BLOCK_CHANGE, this.worldPosition, GameEvent.Context.of(entity, state));
-		this.setChanged();
+		this.level.gameEvent(GameEvent.BLOCK_CHANGE, this.getBlockPos(), GameEvent.Context.of(entity, this.getBlockState()));
+		this.markUpdated();
 		return true;
 	}
 
@@ -220,21 +218,13 @@ public abstract class AbstractStoveBlockEntity extends BlockEntity implements Cl
 	public void dropAllItems() {
 		if (this.level == null) return;
 		ItemUtils.dropItems(this.level, this.worldPosition, this.items);
-		var state = this.getBlockState();
-		this.level.sendBlockUpdated(this.worldPosition, state, state, Block.UPDATE_ALL);
-		this.level.gameEvent(GameEvent.BLOCK_CHANGE, this.worldPosition, GameEvent.Context.of(state));
+		markUpdated();
 	}
 
-	public void extinguish() {
+	public void markUpdated() {
 		if (this.level == null) return;
-		this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), Block.UPDATE_ALL);
 		this.setChanged();
-	}
-
-	public void ignite() {
-		if (this.level == null) return;
-		this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), Block.UPDATE_ALL);
-		this.setChanged();
+		this.level.sendBlockUpdated(this.getBlockPos(), this.getBlockState(), this.getBlockState(), Block.UPDATE_ALL);
 	}
 
 	public void clearContent() {
@@ -249,5 +239,21 @@ public abstract class AbstractStoveBlockEntity extends BlockEntity implements Cl
 				return 1;
 			}
 		};
+	}
+
+	/// Use {@link markUpdated} instead of these.
+
+	@Deprecated(forRemoval = true)
+	public void extinguish() {
+		if (this.level == null) return;
+		this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), Block.UPDATE_ALL);
+		this.setChanged();
+	}
+
+	@Deprecated(forRemoval = true)
+	public void ignite() {
+		if (this.level == null) return;
+		this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), Block.UPDATE_ALL);
+		this.setChanged();
 	}
 }

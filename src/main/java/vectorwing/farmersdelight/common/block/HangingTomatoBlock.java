@@ -31,17 +31,9 @@ public class HangingTomatoBlock extends TomatoBlock
 	}
 
 	@Override
-	public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-		if (level instanceof ServerLevel serverLevel) {
-			//must be placed tick after otherwise loot table will be wrong
-			//TODO: alternatively we could have manually dropped loot
-			serverLevel.getServer().execute(() -> {
-				if (serverLevel.getBlockState(pos).isAir()){
-					placeRope(serverLevel, pos);
-				}
-			});
-		}
-		return super.playerWillDestroy(level, pos, state, player);
+	protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+		if (!movedByPiston)
+			placeRope(level, pos);
 	}
 
 	public static boolean placeRope(LevelAccessor level, BlockPos pos) {

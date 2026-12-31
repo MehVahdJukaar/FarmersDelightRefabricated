@@ -10,10 +10,8 @@ import net.minecraft.references.BlockItemIds;
 import net.minecraft.references.ItemIds;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.BlockItemTags;
+import net.minecraft.tags.*;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.TagBuilder;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.ColorCollection;
 import org.jspecify.annotations.NonNull;
@@ -54,6 +52,9 @@ public class ItemTags extends FabricTagsProvider.ItemTagsProvider
 			.add(ModBlockItemIds.CABBAGE_CROP)
 			.add(ModBlockItemIds.TOMATO_CROP)
 			.add(ModBlockItemIds.ONION_CROP);
+
+		tagBuilder(net.minecraft.tags.BlockItemTags.FENCES).add(ModBlockItemIds.ROPE_FENCE);
+		tagBuilder(net.minecraft.tags.ItemTags.FENCE_GATES).add(ModBlockItemIds.ROPE_FENCE_GATE);
 
 		tagBuilder(net.minecraft.tags.ItemTags.DURABILITY_ENCHANTABLE).addTag(ModTags.Items.KNIVES).add(ModBlockItemIds.SKILLET);
 		tagBuilder(net.minecraft.tags.ItemTags.WEAPON_ENCHANTABLE).addTag(ModTags.Items.KNIVES).add(ModBlockItemIds.SKILLET);
@@ -179,6 +180,7 @@ public class ItemTags extends FabricTagsProvider.ItemTagsProvider
 		tagBuilder(ModTags.Items.HANGING_CANVAS_SIGNS)
 			.add(ModBlockItemIds.HANGING_CANVAS_SIGN)
 			.addColorId(ModBlockItemIds.DYED_HANGING_CANVAS_SIGN);
+		copy(ModTags.Blocks.STOVES, ModTags.Items.STOVES);
 		copy(ModTags.Blocks.CABINETS, ModTags.Items.CABINETS);
 		copy(ModTags.Blocks.CABINETS_WOODEN, ModTags.Items.CABINETS_WOODEN);
 
@@ -367,6 +369,10 @@ public class ItemTags extends FabricTagsProvider.ItemTagsProvider
 			.add(ModBlockItemIds.CABBAGE_CROP);
 
 		tagBuilder(CompatibilityTags.TINKERS_CONSTRUCT_SEEDS).add(ModBlockItemIds.ONION_CROP);
+	}
+
+	private RefabricatedTagBuilder tagBuilder(BlockItemTagId tagKey) {
+		return new RefabricatedTagBuilder(tagKey.item());
 	}
 
 	private RefabricatedTagBuilder tagBuilder(TagKey<Item> tagKey) {

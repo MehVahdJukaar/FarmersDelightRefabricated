@@ -549,6 +549,13 @@ public class CookingPotBlockEntity extends SyncedBlockEntity implements Extended
 		}
 	}
 
+	@Override
+	public void removeComponentsFromTag(ValueOutput output) {
+		output.discard("CustomName");
+		output.discard("meal");
+		output.discard("container");
+	}
+
 	private ItemStackHandler createHandler() {
 		return new ItemStackHandler(INVENTORY_SIZE)
 		{

@@ -6,6 +6,7 @@
   "mixins": [
     "CampfireBaleMixin",
     "CuttingBoardDispenserMixin",
+    "NodeEvaluatorMixin",
     "NourishmentAlwaysEatMixin",
     "PlacePumpkinPieMixin",
     "RopeFenceConnectionMixin",
@@ -24,7 +25,15 @@
     "refabricated.RecipeBookTypeMixin",
     "refabricated.RecipeManagerMixin",
     "refabricated.ServerRecipeBookMixin",
-    "refabricated.SignBlockEntityMixin"
+    "refabricated.SignBlockEntityMixin",
+    "refabricated.ServerPlayerGameModeMixin",
+    "refabricated.ServerRecipeBookMixin",
+    "refabricated.ServerRecipeBookMixin",
+    "ThrownPotionMixin",
+    "VillagersTargetRichSoilMixin",
+    "datafix.ItemStackComponentizationFixMixin",
+    "datafix.V1460Mixin",
+    "datafix.V3818_3Mixin"
   ],
   "client": [
     "HideBlockBreakProgressMixin",
@@ -37,10 +46,17 @@
     "refabricated.HumanoidModelMixin",
     "refabricated.HumanoidRenderStateMixin",
     "refabricated.SearchRecipeBookCategoryMixin",
-    "refabricated.SignEditScreenMixin"
+    "refabricated.SignEditScreenMixin",
+    "refabricated.MultiPlayerGameModeMixin",
+    "refabricated.SearchRecipeBookCategoryMixin",
+    "LevelRendererMixin"
   ],
   "plugin": "vectorwing.farmersdelight.common.mixin.refabricated.FarmersDelightMixinPlugin",
   "injectors": {
     "defaultRequire": 1
+  },
+  "minVersion": "0.8",
+  "mixinextras": {
+    "minVersion": "0.5.0"
   }
 }

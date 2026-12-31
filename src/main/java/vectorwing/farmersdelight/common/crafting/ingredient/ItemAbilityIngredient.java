@@ -38,7 +38,7 @@ public class ItemAbilityIngredient implements CustomIngredient
 		CustomIngredientSerializer.register(SERIALIZER);
 	}
 
-    protected void dissolve() {
+	protected void dissolve() {
 		if (this.itemStacks == null) {
 			itemStacks = BuiltInRegistries.ITEM.stream()
 					.map(BuiltInRegistries.ITEM::wrapAsHolder)
