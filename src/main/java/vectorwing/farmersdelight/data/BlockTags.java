@@ -315,18 +315,19 @@ public class BlockTags extends FabricTagsProvider.BlockTagsProvider
 			ModBlocks.WILD_ONIONS.get(),
 			ModBlocks.WILD_RICE.get());
 		tagBuilder(ModTags.Blocks.CABINETS_WOODEN)
-				.add(ModBlocks.OAK_CABINET.get())
-				.add(ModBlocks.SPRUCE_CABINET.get())
-				.add(ModBlocks.BIRCH_CABINET.get())
-				.add(ModBlocks.JUNGLE_CABINET.get())
-				.add(ModBlocks.ACACIA_CABINET.get())
-				.add(ModBlocks.DARK_OAK_CABINET.get())
-				.add(ModBlocks.MANGROVE_CABINET.get())
-				.add(ModBlocks.CHERRY_CABINET.get())
-				.add(ModBlocks.BAMBOO_CABINET.get())
-				.add(ModBlocks.CRIMSON_CABINET.get())
-				.add(ModBlocks.WARPED_CABINET.get())
-				.add(ModBlocks.PALE_OAK_CABINET.get());
+			.add(ModBlocks.OAK_CABINET.get())
+			.add(ModBlocks.SPRUCE_CABINET.get())
+			.add(ModBlocks.BIRCH_CABINET.get())
+			.add(ModBlocks.JUNGLE_CABINET.get())
+			.add(ModBlocks.ACACIA_CABINET.get())
+			.add(ModBlocks.DARK_OAK_CABINET.get())
+			.add(ModBlocks.MANGROVE_CABINET.get())
+			.add(ModBlocks.CHERRY_CABINET.get())
+			.add(ModBlocks.BAMBOO_CABINET.get())
+			.add(ModBlocks.CRIMSON_CABINET.get())
+			.add(ModBlocks.WARPED_CABINET.get())
+			.add(ModBlocks.PALE_OAK_CABINET.get());
+		tagBuilder(ModTags.Blocks.STOVES).add(ModBlocks.STOVE.get());
 		tagBuilder(ModTags.Blocks.CABINETS).addTag(ModTags.Blocks.CABINETS_WOODEN);
 		tagBuilder(ModTags.Blocks.MUSHROOM_COLONIES)
 			.add(ModBlocks.BROWN_MUSHROOM_COLONY.get())

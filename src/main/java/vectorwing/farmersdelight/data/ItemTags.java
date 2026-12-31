@@ -51,6 +51,9 @@ public class ItemTags extends FabricTagsProvider.ItemTagsProvider
 			.add(ModItems.TOMATO_SEEDS.get())
 			.add(ModItems.ONION.get());
 
+		tagBuilder(net.minecraft.tags.ItemTags.FENCES).add(ModItems.ROPE_FENCE.get());
+		tagBuilder(net.minecraft.tags.ItemTags.FENCE_GATES).add(ModItems.ROPE_FENCE_GATE.get());
+
 		tagBuilder(net.minecraft.tags.ItemTags.DURABILITY_ENCHANTABLE).addTag(ModTags.Items.KNIVES).add(ModItems.SKILLET.get());
 		tagBuilder(net.minecraft.tags.ItemTags.WEAPON_ENCHANTABLE).addTag(ModTags.Items.KNIVES).add(ModItems.SKILLET.get());
 		tagBuilder(net.minecraft.tags.ItemTags.SHARP_WEAPON_ENCHANTABLE).addTag(ModTags.Items.KNIVES).add(ModItems.SKILLET.get());
@@ -205,6 +208,7 @@ public class ItemTags extends FabricTagsProvider.ItemTagsProvider
 			.add(ModItems.GREEN_HANGING_CANVAS_SIGN.get())
 			.add(ModItems.RED_HANGING_CANVAS_SIGN.get())
 			.add(ModItems.BLACK_HANGING_CANVAS_SIGN.get());
+		copy(ModTags.Blocks.STOVES, ModTags.Items.STOVES);
 		copy(ModTags.Blocks.CABINETS, ModTags.Items.CABINETS);
 		copy(ModTags.Blocks.CABINETS_WOODEN, ModTags.Items.CABINETS_WOODEN);
 
