@@ -166,7 +166,7 @@ public class CookingPotMenu extends RecipeBookMenu
 	@Override
 	public PostPlaceAction handlePlacement(boolean useMaxItems, boolean isCreative, RecipeHolder<?> recipe, ServerLevel level, Inventory playerInventory) {
 		RecipeHolder<CookingPotRecipe> recipeHolder = (RecipeHolder<CookingPotRecipe>) recipe;
-		List<Slot> inputSlots = slots.subList(0, 5);
+		List<Slot> inputSlots = slots.subList(0, INDEX_MEAL);
 
 		return ServerPlaceRecipe.placeRecipe(new ServerPlaceRecipe.CraftingMenuAccess<>() {
             public void fillCraftSlotsStackedContents(StackedItemContents stackedItemContents) {
