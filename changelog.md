@@ -1,5 +1,7 @@
 # Changelog
 
+This release ports Farmer's Delight v1.3.5 from NeoForge. In parity with that, this release will also only be released for 1.21.1 and above. Ports to 26.1, 26.3, and 26.4 will follow shortly..
+
 ## 1.3.5
 
 ### Additions
