@@ -49,13 +49,16 @@ public class ItemTags extends FabricTagProvider.ItemTagProvider
 			.add(ModItems.TOMATO_SEEDS.get())
 			.add(ModItems.ONION.get());
 
-        tagBuilder(net.minecraft.tags.ItemTags.DURABILITY_ENCHANTABLE).addTag(ModTags.Items.KNIVES).add(ModItems.SKILLET.get());
-        tagBuilder(net.minecraft.tags.ItemTags.WEAPON_ENCHANTABLE).addTag(ModTags.Items.KNIVES).add(ModItems.SKILLET.get());
-        tagBuilder(net.minecraft.tags.ItemTags.SHARP_WEAPON_ENCHANTABLE).addTag(ModTags.Items.KNIVES).add(ModItems.SKILLET.get());
-        tagBuilder(net.minecraft.tags.ItemTags.FIRE_ASPECT_ENCHANTABLE).addTag(ModTags.Items.KNIVES).add(ModItems.SKILLET.get());
-        tagBuilder(net.minecraft.tags.ItemTags.SWORD_ENCHANTABLE).addTag(ModTags.Items.KNIVES).add(ModItems.SKILLET.get());
-		tag(net.minecraft.tags.ItemTags.MINING_ENCHANTABLE).addTag(ModTags.Items.KNIVES);
-		tag(net.minecraft.tags.ItemTags.MINING_LOOT_ENCHANTABLE).addTag(ModTags.Items.KNIVES);
+		tagBuilder(net.minecraft.tags.ItemTags.FENCES).add(ModItems.ROPE_FENCE.get());
+		tagBuilder(net.minecraft.tags.ItemTags.FENCE_GATES).add(ModItems.ROPE_FENCE_GATE.get());
+
+		tagBuilder(net.minecraft.tags.ItemTags.DURABILITY_ENCHANTABLE).addTag(ModTags.Items.KNIVES).add(ModItems.SKILLET.get());
+		tagBuilder(net.minecraft.tags.ItemTags.WEAPON_ENCHANTABLE).addTag(ModTags.Items.KNIVES).add(ModItems.SKILLET.get());
+		tagBuilder(net.minecraft.tags.ItemTags.SHARP_WEAPON_ENCHANTABLE).addTag(ModTags.Items.KNIVES).add(ModItems.SKILLET.get());
+		tagBuilder(net.minecraft.tags.ItemTags.FIRE_ASPECT_ENCHANTABLE).addTag(ModTags.Items.KNIVES).add(ModItems.SKILLET.get());
+		tagBuilder(net.minecraft.tags.ItemTags.SWORD_ENCHANTABLE).addTag(ModTags.Items.KNIVES).add(ModItems.SKILLET.get());
+		tagBuilder(net.minecraft.tags.ItemTags.MINING_ENCHANTABLE).addTag(ModTags.Items.KNIVES);
+		tagBuilder(net.minecraft.tags.ItemTags.MINING_LOOT_ENCHANTABLE).addTag(ModTags.Items.KNIVES);
 		tagBuilder(net.minecraft.tags.ItemTags.MEAT)
 			.add(ModItems.MINCED_BEEF.get())
 			.add(ModItems.BEEF_PATTY.get())
@@ -203,6 +206,7 @@ public class ItemTags extends FabricTagProvider.ItemTagProvider
 			.add(ModItems.GREEN_HANGING_CANVAS_SIGN.get())
 			.add(ModItems.RED_HANGING_CANVAS_SIGN.get())
 			.add(ModItems.BLACK_HANGING_CANVAS_SIGN.get());
+		copy(ModTags.Blocks.STOVES, ModTags.Items.STOVES);
 		copy(ModTags.Blocks.CABINETS, ModTags.Items.CABINETS);
 		copy(ModTags.Blocks.CABINETS_WOODEN, ModTags.Items.CABINETS_WOODEN);
 

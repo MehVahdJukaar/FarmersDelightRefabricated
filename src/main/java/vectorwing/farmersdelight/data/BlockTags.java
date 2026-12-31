@@ -420,6 +420,7 @@ public class BlockTags extends FabricTagProvider.BlockTagProvider
 			.add(ModBlocks.BAMBOO_CABINET.get())
 			.add(ModBlocks.CRIMSON_CABINET.get())
 			.add(ModBlocks.WARPED_CABINET.get());
+		tagBuilder(ModTags.Blocks.STOVES).add(ModBlocks.STOVE.get());
 		tagBuilder(ModTags.Blocks.CABINETS).addTag(ModTags.Blocks.CABINETS_WOODEN);
 		tagBuilder(ModTags.Blocks.MUSHROOM_COLONIES)
 			.add(ModBlocks.BROWN_MUSHROOM_COLONY.get())

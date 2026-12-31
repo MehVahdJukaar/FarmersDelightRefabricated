@@ -9,6 +9,7 @@
     "KeepRichSoilGiantTreeMixin",
     "KeepRichSoilTreeMixin",
     "KeepRichSoilUntrampledMixin",
+    "NodeEvaluatorMixin",
     "NourishmentAlwaysEatMixin",
     "PlacePumpkinPieMixin",
     "RopeFenceConnectionMixin",
@@ -30,7 +31,12 @@
     "refabricated.ReloadableServerRegistriesMixin",
     "refabricated.ServerRecipeBookMixin",
     "refabricated.StemBlockMixin",
-    "refabricated.SugarCaneBlockMixin"
+    "refabricated.SugarCaneBlockMixin",
+    "ThrownPotionMixin",
+    "VillagersTargetRichSoilMixin",
+    "datafix.ItemStackComponentizationFixMixin",
+    "datafix.V1460Mixin",
+    "datafix.V3818_3Mixin"
   ],
   "client": [
     "CanvasSignEditScreenMixin",
@@ -38,10 +44,14 @@
     "refabricated.ClientRecipeBookMixin",
     "refabricated.GuiMixin",
     "refabricated.HumanoidModelMixin",
-    "refabricated.RecipeBookCategoriesMixin"
+    "refabricated.RecipeBookCategoriesMixin",
+    "LevelRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
-  "minVersion": "0.8"
+  "minVersion": "0.8",
+  "mixinextras": {
+    "minVersion": "0.5.0"
+  }
 }

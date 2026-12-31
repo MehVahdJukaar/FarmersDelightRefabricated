@@ -16,7 +16,8 @@ public enum ItemAbility implements StringRepresentable {
     SHEARS_CARVE, SHEARS_DIG, SHEARS_HARVEST,
     AXE_DIG, AXE_STRIP,
 	HOE_DIG,
-	KNIFE_DIG, KNIFE_HARVEST; //just add needed ones, same names as neo so we can keep the recipe as is
+	KNIFE_DIG, KNIFE_HARVEST, //just add needed ones, same names as neo so we can keep the recipe as is
+	SHOVEL_DOUSE, FIRESTARTER_LIGHT;
 
     @Override
     public String getSerializedName() {
@@ -31,11 +32,12 @@ public enum ItemAbility implements StringRepresentable {
         return switch (this) {
 			case SHEARS_CARVE, SHEARS_HARVEST, SHEARS_DIG -> stack.is(ConventionalItemTags.SHEAR_TOOLS);
             case SWORD_DIG -> stack.is(ItemTags.SWORDS);
-            case SHOVEL_DIG -> stack.is(ItemTags.SHOVELS);
+            case SHOVEL_DIG, SHOVEL_DOUSE -> stack.is(ItemTags.SHOVELS);
             case PICKAXE_DIG -> stack.is(ItemTags.PICKAXES);
             case AXE_DIG, AXE_STRIP -> stack.is(ItemTags.AXES);
 			case HOE_DIG -> stack.is(ItemTags.HOES);
 			case KNIFE_DIG, KNIFE_HARVEST -> stack.is(CommonTags.Items.TOOLS_KNIFE);
-        };
+			case FIRESTARTER_LIGHT -> stack.is(ConventionalItemTags.IGNITER_TOOLS);
+		};
     }
 }

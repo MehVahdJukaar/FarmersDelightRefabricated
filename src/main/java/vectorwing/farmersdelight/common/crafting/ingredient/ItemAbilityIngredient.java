@@ -37,12 +37,12 @@ public class ItemAbilityIngredient implements CustomIngredient
 		CustomIngredientSerializer.register(SERIALIZER);
 	}
 
-    protected void dissolve() {
+	protected void dissolve() {
 		if (this.itemStacks == null) {
 			itemStacks = BuiltInRegistries.ITEM.stream()
-					.map(ItemStack::new)
-					.filter(itemAbility::canPerformAction)
-					.toList();
+				.map(ItemStack::new)
+				.filter(itemAbility::canPerformAction)
+				.toList();
 		}
 	}
 
@@ -73,8 +73,8 @@ public class ItemAbilityIngredient implements CustomIngredient
 
 	public static class Serializer implements CustomIngredientSerializer<ItemAbilityIngredient> {
 		public static final MapCodec<ItemAbilityIngredient> CODEC = RecordCodecBuilder.mapCodec(inst ->
-				inst.group(ItemAbility.CODEC.fieldOf("action").forGetter(ItemAbilityIngredient::getItemAbility)
-				).apply(inst, ItemAbilityIngredient::new));
+			inst.group(ItemAbility.CODEC.fieldOf("action").forGetter(ItemAbilityIngredient::getItemAbility)
+			).apply(inst, ItemAbilityIngredient::new));
 		public static final StreamCodec<RegistryFriendlyByteBuf, ItemAbilityIngredient> STREAM_CODEC = ByteBufCodecs.fromCodec(ItemAbility.CODEC).map(ItemAbilityIngredient::new, ItemAbilityIngredient::getItemAbility).cast();
 
 		@Override

@@ -60,6 +60,9 @@ public class ModTags
 		// Blocks which should not have their growth boosted by Rich Soil, if planted on it.
 		public static final TagKey<Block> UNAFFECTED_BY_RICH_SOIL = modBlockTag("unaffected_by_rich_soil");
 
+		// Blocks which are stoves. Used for checking isLitStove, much similar to "minecraft:campfires".
+		public static final TagKey<Block> STOVES = modBlockTag("stoves");
+
 		public static final TagKey<Block> CABINETS = modBlockTag("cabinets");
 
 		public static final TagKey<Block> CABINETS_WOODEN = modBlockTag("cabinets/wooden");
@@ -105,6 +108,8 @@ public class ModTags
 
 		// Items (ideally tools) which can obtain straw when harvesting grassy plants. Populated by all knives by default.
 		public static final TagKey<Item> STRAW_HARVESTERS = modItemTag("straw_harvesters");
+
+		public static final TagKey<Item> STOVES = modItemTag("stoves");
 
 		public static final TagKey<Item> CABINETS = modItemTag("cabinets");
 
